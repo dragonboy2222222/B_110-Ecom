@@ -1,4 +1,8 @@
 <?php
+if(!isset($_SESSION)){
+    session_start();
+
+}
 require_once "dbconnect.php";
 if (isset($_POST["login"])) {
     $email = $_POST["email"];
@@ -11,7 +15,9 @@ if (isset($_POST["login"])) {
 
     if ($adminInfo) {
         if (password_verify($password, $adminInfo["password"])) {
-            echo "Login successful!";
+            $_SESSION['loginSuccess']=true;
+            $_SESSION['email'] = $email;
+            header("Location:viewProduct.php");
         } else {
             $errorMessage = "Invalid input";
         }
@@ -71,7 +77,7 @@ if (isset($_POST["login"])) {
             <div class="col-md-6">
                 <div class="login-card">
                     <h3 class="mb-4 text-center">Admin Login</h3>
-                    <form action="adminLogin.php" method="post">
+                    <form action="adminLogin.php" method="post" class="form-card">
                         <?php
                         if (isset($errorMessage)) {
                             echo "<p class='alert alert-danger'>$errorMessage</p>";

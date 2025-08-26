@@ -163,7 +163,7 @@ if (!isset($_SESSION["username"]) || $_SESSION["role"] !== "customer") {
         <h1>Lunchbox Delivers! 🍱</h1>
         <div>
             <a href="#">Menu</a>
-            <a href="../logout.php">Logout</a>
+            <a href="../login.php">Logout</a>
         </div>
     </div>
 

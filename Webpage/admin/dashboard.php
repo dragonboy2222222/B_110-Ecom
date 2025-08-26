@@ -154,14 +154,14 @@ if (!isset($_SESSION["username"]) || $_SESSION["role"] !== "admin") {
 
     <div class="sidebar">
         <h2>Lunchbox Admin</h2>
-        <a href="#" class="active">🍱 View Orders</a>
-        <a href="#">🥪 Manage Products</a>
+        <a href="dashboard.php" class="active">🍱 View Products</a>
+        <a href="insertproduct.php">🥪 Manage Products</a>
         <a href="viewuser.php">📋 View Users</a>
-        <a href="#">📈 Sales Reports</a>
+        <a href="viewProduct.php">📈 Products Reports</a>
         <a href="#">⚙️ Settings</a>
 
         <div class="logout">
-            <a href="../logout.php">🚪 Logout</a>
+            <a href="../login.php">🚪 Logout</a>
         </div>
     </div>
 

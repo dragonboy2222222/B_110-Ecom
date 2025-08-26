@@ -25,6 +25,15 @@
             <li><a class="dropdown-item" href="#">Something else here</a></li>
           </ul>
         </li>
+        <li>
+          <?php echo $_SESSION['email']; ?>
+        </li>
+           <li class="nav-item">
+          <a href="logout.php" class="nav-link " >logout</a>
+        </li>
+        <?php if(isset($_SESSION['loginSuccess']))  
+          {
+          ?>
         <li class="nav-item">
           <a href="viewProduct.php" class="nav-link " >View Product</a>
         </li>
@@ -33,6 +42,7 @@
         <input name="tsearch" class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
         <button name="bsearch" class="btn btn-outline-success" type="submit">Search</button>
       </form>
+      <?php } ?>
     </div>
   </div>
 </nav>
